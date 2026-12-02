@@ -1,0 +1,11 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+## [Unreleased]
+
+### Added
+
+- Special mail-tag `[_url_detail]`: the submission URL as "Site" (host), "Page" (decoded path), then one line per query parameter, with its raw name (`utm_source`, `gclid`…) and decoded value, in URL order, and a short "Lien complet" link to the whole URL.
+- HTML mails: long values wrap (`word-break: break-all` on the value only), so a long tracking link no longer widens the mail layout. Plain-text mails: one `name : value` line each, the full URL last.
+- Updates from GitHub releases through the native Update URI mechanism, with the changelog in "View details".

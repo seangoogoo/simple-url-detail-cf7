@@ -1,0 +1,13 @@
+{
+	"name": "simple-url-detail-cf7",
+	"version": "0.0.0",
+	"description": "Contact Form 7 special mail-tag [_url_detail]: the submission URL split into site, page and query parameters.",
+	"private": true,
+	"license": "MIT",
+	"author": "Jensen SIU",
+	"scripts": {
+		"preversion": "node bin/release.mjs check && php -l simple-url-detail-cf7.php && php -l includes/class-simple-url-detail-cf7-updater.php",
+		"version": "node bin/release.mjs sync && git add simple-url-detail-cf7.php readme.txt CHANGELOG.md",
+		"postversion": "git push --follow-tags"
+	}
+}
