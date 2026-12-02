@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
 ### Added
 
 - `[_url_detail]` is listed with the other mail-tags in the "Mail" tab of the form editor (highlighted when the template uses it).
