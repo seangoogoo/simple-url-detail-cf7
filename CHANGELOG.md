@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
 ### Added
 
 - Special mail-tag `[_url_detail]`: the submission URL as "Site" (host), "Page" (decoded path), then one line per query parameter, with its raw name (`utm_source`, `gclid`…) and decoded value, in URL order, and a short "Lien complet" link to the whole URL.

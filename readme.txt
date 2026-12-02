@@ -4,7 +4,7 @@ Tags: contact form 7, mail-tag, utm, tracking, url
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.0.0
+Stable tag: 0.1.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -40,3 +40,8 @@ The labels are in French for now.
 Installing the plugin via the downloaded zip enables updates and "View details" on the Plugins page, through the native Update URI mechanism.
 
 == Changelog ==
+
+= 0.1.0 =
+* Added: Special mail-tag `[_url_detail]`: the submission URL as "Site" (host), "Page" (decoded path), then one line per query parameter, with its raw name (`utm_source`, `gclid`…) and decoded value, in URL order, and a short "Lien complet" link to the whole URL.
+* Added: HTML mails: long values wrap (`word-break: break-all` on the value only), so a long tracking link no longer widens the mail layout. Plain-text mails: one `name : value` line each, the full URL last.
+* Added: Updates from GitHub releases through the native Update URI mechanism, with the changelog in "View details".
