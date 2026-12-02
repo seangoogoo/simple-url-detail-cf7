@@ -6,8 +6,8 @@
  * Requires PHP:      7.4
  * Requires Plugins:  contact-form-7
  * Version:           0.1.0
- * Author:            Jensen SIU
- * Author URI:        https://www.jensen.siu.net
+ * Author:            SeanGooGoo
+ * Author URI:        https://github.com/seangoogoo/simple-url-detail-cf7
  * License:           MIT
  * License URI:       https://opensource.org/licenses/MIT
  * Update URI:        https://github.com/seangoogoo/simple-url-detail-cf7

@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Plugin author shown as SeanGooGoo, linked to the GitHub repository.
+
 ## [0.1.0] - 2026-12-02
 
 ### Added
