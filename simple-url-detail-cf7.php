@@ -5,7 +5,7 @@
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Requires Plugins:  contact-form-7
- * Version:           0.3.1
+ * Version:           0.3.2
  * Author:            Jensen SIU
  * Author URI:        https://www.jensen-siu.net
  * License:           MIT
@@ -26,7 +26,7 @@ if ( ! file_exists( __DIR__ . '/.git' ) ) {
 	new Simple_Url_Detail_Cf7_Updater( __FILE__ );
 }
 
-define( 'SIMPLE_URL_DETAIL_CF7_VERSION', '0.3.1' );
+define( 'SIMPLE_URL_DETAIL_CF7_VERSION', '0.3.2' );
 
 add_filter( 'wpcf7_special_mail_tags', 'simple_url_detail_cf7_mail_tag', 10, 4 );
 add_filter( 'wpcf7_collect_mail_tags', 'simple_url_detail_cf7_list_tag' );
