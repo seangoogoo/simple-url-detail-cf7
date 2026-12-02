@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-02
+
 ### Added
 
 - Help notice about `[_url_detail]` at the top of the form editor, shown to each user until they dismiss it (remembered in their user meta).
