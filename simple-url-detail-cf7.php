@@ -29,6 +29,19 @@ if ( ! file_exists( __DIR__ . '/.git' ) ) {
 define( 'SIMPLE_URL_DETAIL_CF7_VERSION', '0.1.2' );
 
 add_filter( 'wpcf7_special_mail_tags', 'simple_url_detail_cf7_mail_tag', 10, 4 );
+add_filter( 'wpcf7_collect_mail_tags', 'simple_url_detail_cf7_list_tag' );
+
+/**
+ * Lists [_url_detail] among the mail-tags shown in the "Mail" tab of the form editor
+ * (this CF7 list only feeds that hint: it has no effect on sending or validation).
+ *
+ * @param string[] $mailtags Mail-tag names.
+ * @return string[]
+ */
+function simple_url_detail_cf7_list_tag( $mailtags ) {
+	$mailtags[] = '_url_detail';
+	return $mailtags;
+}
 
 /**
  * Replaces the [_url_detail] special mail-tag with the detail of the submission URL.
