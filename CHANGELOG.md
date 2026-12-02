@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Plugin author back to Jensen SIU (reverts 0.1.1). A site can still show another author name in its plugin list through the `all_plugins` filter.
+
 ## [0.1.1] - 2026-12-02
 
 ### Changed
