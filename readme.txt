@@ -4,7 +4,7 @@ Tags: contact form 7, mail-tag, utm, tracking, url
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -40,6 +40,11 @@ The labels are in French for now.
 Installing the plugin via the downloaded zip enables updates and "View details" on the Plugins page, through the native Update URI mechanism.
 
 == Changelog ==
+
+= 0.3.1 =
+* Fixed: A query parameter without a name (`?=x`) no longer prints a line with an empty label.
+* Changed: The help notice script is printed with `wp_print_inline_script_tag()`, so it gets the inline script attributes of the site (CSP nonce).
+* Changed: `.gitignore`: `dist/` (local zip builds) instead of npm entries; the plugin has no npm dependency.
 
 = 0.3.0 =
 * Added: Help notice about `[_url_detail]` at the top of the form editor, shown to each user until they dismiss it (remembered in their user meta).

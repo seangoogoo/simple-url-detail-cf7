@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-02
+
 ### Fixed
 
 - A query parameter without a name (`?=x`) no longer prints a line with an empty label.
