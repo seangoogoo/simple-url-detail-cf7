@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Author URI: https://www.jensen-siu.net (the previous domain was wrong).
+
 ## [0.3.1] - 2026-12-02
 
 ### Fixed

@@ -7,7 +7,7 @@
  * Requires Plugins:  contact-form-7
  * Version:           0.3.1
  * Author:            Jensen SIU
- * Author URI:        https://www.jensen.siu.net
+ * Author URI:        https://www.jensen-siu.net
  * License:           MIT
  * License URI:       https://opensource.org/licenses/MIT
  * Update URI:        https://github.com/seangoogoo/simple-url-detail-cf7
