@@ -83,15 +83,12 @@ function simple_url_detail_cf7_notice_script() {
 		'action' => 'simple_url_detail_cf7_dismiss',
 		'nonce'  => wp_create_nonce( 'simple_url_detail_cf7_dismiss' ),
 	);
-	?>
-	<script>
-	document.addEventListener( 'click', function ( event ) {
-		if ( event.target.closest( '#simple-url-detail-cf7-notice .notice-dismiss' ) ) {
-			fetch( <?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams( <?php echo wp_json_encode( $data ); ?> ) } );
-		}
-	} );
-	</script>
-	<?php
+	wp_print_inline_script_tag(
+		'document.addEventListener( "click", function ( event ) {'
+		. ' if ( event.target.closest( "#simple-url-detail-cf7-notice .notice-dismiss" ) ) {'
+		. ' fetch( ' . wp_json_encode( admin_url( 'admin-ajax.php' ) ) . ', { method: "POST", credentials: "same-origin", body: new URLSearchParams( ' . wp_json_encode( $data ) . ' ) } );'
+		. ' } } );'
+	);
 }
 
 //* AJAX: remembers that the current user dismissed the notice
@@ -140,7 +137,7 @@ function simple_url_detail_cf7_parse( $url ) {
 	//* Split by hand rather than parse_str(): keeps duplicates, "a[]" names and dots as they are
 	if ( isset( $parts['query'] ) ) {
 		foreach ( explode( '&', $parts['query'] ) as $pair ) {
-			if ( '' === $pair ) {
+			if ( '' === $pair || '=' === $pair[0] ) { //* empty pair, or a value without a name
 				continue;
 			}
 			$pair   = explode( '=', $pair, 2 );

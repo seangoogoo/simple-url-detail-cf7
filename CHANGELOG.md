@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- A query parameter without a name (`?=x`) no longer prints a line with an empty label.
+
+### Changed
+
+- The help notice script is printed with `wp_print_inline_script_tag()`, so it gets the inline script attributes of the site (CSP nonce).
+- `.gitignore`: `dist/` (local zip builds) instead of npm entries; the plugin has no npm dependency.
+
 ## [0.3.0] - 2026-12-02
 
 ### Added
