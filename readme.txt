@@ -4,7 +4,7 @@ Tags: contact form 7, mail-tag, utm, tracking, url
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -40,6 +40,9 @@ The labels are in French for now.
 Installing the plugin via the downloaded zip enables updates and "View details" on the Plugins page, through the native Update URI mechanism.
 
 == Changelog ==
+
+= 0.1.2 =
+* Changed: Plugin author back to Jensen SIU (reverts 0.1.1). A site can still show another author name in its plugin list through the `all_plugins` filter.
 
 = 0.1.1 =
 * Changed: Plugin author shown as SeanGooGoo, linked to the GitHub repository.

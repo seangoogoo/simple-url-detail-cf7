@@ -1,6 +1,6 @@
 {
 	"name": "simple-url-detail-cf7",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Contact Form 7 special mail-tag [_url_detail]: the submission URL split into site, page and query parameters.",
 	"private": true,
 	"license": "MIT",
