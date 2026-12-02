@@ -43,6 +43,64 @@ function simple_url_detail_cf7_list_tag( $mailtags ) {
 	return $mailtags;
 }
 
+//* Help notice in the form editor, shown to each user until they dismiss it
+const SIMPLE_URL_DETAIL_CF7_DISMISSED = 'simple_url_detail_cf7_notice_dismissed';
+
+add_action( 'wpcf7_admin_notices', 'simple_url_detail_cf7_notice', 10, 3 );
+add_action( 'wp_ajax_simple_url_detail_cf7_dismiss', 'simple_url_detail_cf7_dismiss' );
+
+/**
+ * Whether the help notice is due on this CF7 screen for the current user.
+ *
+ * @param string $page CF7 admin page ("wpcf7", "wpcf7-new"…).
+ * @return bool
+ */
+function simple_url_detail_cf7_notice_due( $page ) {
+	return in_array( $page, array( 'wpcf7', 'wpcf7-new' ), true )
+		&& ! get_user_meta( get_current_user_id(), SIMPLE_URL_DETAIL_CF7_DISMISSED, true );
+}
+
+/**
+ * Prints the help notice at the top of the form editor (not on the form list).
+ *
+ * @param string                  $page   CF7 admin page.
+ * @param string                  $action Current CF7 action.
+ * @param WPCF7_ContactForm|mixed $object Edited form.
+ */
+function simple_url_detail_cf7_notice( $page, $action = '', $object = null ) {
+	if ( ! $object instanceof WPCF7_ContactForm || ! simple_url_detail_cf7_notice_due( $page ) ) {
+		return;
+	}
+	echo '<div class="notice notice-info is-dismissible" id="simple-url-detail-cf7-notice"><p><strong>[_url_detail] (Simple URL Detail for CF7)</strong><br>'
+		. 'Dans l\'onglet E-mail, cette balise affiche l\'adresse de la page d\'où le formulaire a été envoyé, détaillée : le site, la page, puis une ligne par paramètre (utm_source, gclid…), et un lien « Lien complet ». À utiliser à la place de <code>[_url]</code> quand les adresses contiennent des paramètres de suivi.'
+		. '</p></div>';
+	add_action( 'admin_footer', 'simple_url_detail_cf7_notice_script' );
+}
+
+//* WordPress adds the close button to .is-dismissible; this only remembers the choice
+function simple_url_detail_cf7_notice_script() {
+	$data = array(
+		'action' => 'simple_url_detail_cf7_dismiss',
+		'nonce'  => wp_create_nonce( 'simple_url_detail_cf7_dismiss' ),
+	);
+	?>
+	<script>
+	document.addEventListener( 'click', function ( event ) {
+		if ( event.target.closest( '#simple-url-detail-cf7-notice .notice-dismiss' ) ) {
+			fetch( <?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams( <?php echo wp_json_encode( $data ); ?> ) } );
+		}
+	} );
+	</script>
+	<?php
+}
+
+//* AJAX: remembers that the current user dismissed the notice
+function simple_url_detail_cf7_dismiss() {
+	check_ajax_referer( 'simple_url_detail_cf7_dismiss', 'nonce' );
+	update_user_meta( get_current_user_id(), SIMPLE_URL_DETAIL_CF7_DISMISSED, 1 );
+	wp_send_json_success();
+}
+
 /**
  * Replaces the [_url_detail] special mail-tag with the detail of the submission URL.
  *
